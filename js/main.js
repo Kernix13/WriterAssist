@@ -1,4 +1,5 @@
 import { properToSplit, wordsToSplit } from "./content.js";
+import { getLineEndIndex, getLineStartIndex } from "./navigation.js";
 const textBox = document.getElementById("text-box");
 
 // Create the li and button for Alpha and Proper Nouns
@@ -324,20 +325,17 @@ const rightarrow = document.getElementById("rightarrow");
 
 // HOME
 function focusAtStart() {
-    textBox.value = textBox.value;
+    const start = getLineStartIndex(textBox.value, textBox.selectionStart);
+    textBox.setSelectionRange(start, start);
     textBox.focus();
-    // textBox.selectionEnd = textBox.value[0];
-    textBox.selectionEnd = parseInt(textBox.value[0]);
 }
 home.addEventListener("click", focusAtStart);
 
 // END
 function focusAtEnd() {
-    const x = cursorPosition(textBox);
-    textBox.value = textBox.value;
+    const endPos = getLineEndIndex(textBox.value, textBox.selectionEnd);
+    textBox.setSelectionRange(endPos, endPos);
     textBox.focus();
-    const length = textBox.value.length;
-    textBox.selectionStart = length;
 }
 end.addEventListener("click", focusAtEnd);
 
